@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Application Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <main class="shell">
+    <aside class="intro-panel">
+      <div class="brand">
+        <div class="brand-mark">SE</div>
+        <span>Student Enrollment</span>
+      </div>
+
+      <div class="intro-content">
+        <span class="eyebrow">Academic Year 2026–27</span>
+        <h1>Begin your academic journey.</h1>
+        <p>Complete the application form and submit your details to join the student directory.</p>
+      </div>
+
+      <div class="intro-footer">
+        <span class="status-dot"></span>
+        <span>Admissions open</span>
+      </div>
+    </aside>
+
+    <section class="form-panel">
+      <header class="form-header">
+        <div>
+          <span class="step-label">Application form</span>
+          <h2>Student information</h2>
+        </div>
+        <a class="directory-link" href="student.html">View registrations <span>→</span></a>
+      </header>
+
+      <form id="registrationForm" novalidate>
+        <div class="field-grid">
+          <div class="field">
+            <label for="fullName">Full name <b>*</b></label>
+            <input id="fullName" name="fullName" type="text" placeholder="Enter your full name" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="studentId">Student ID <b>*</b></label>
+            <input id="studentId" name="studentId" type="text" placeholder="e.g. STU2026001" required>
+          </div>
+          <div class="field">
+            <label for="email">Email address <b>*</b></label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="phone">Phone number <b>*</b></label>
+            <input id="phone" name="phone" type="tel" placeholder="10-digit mobile number" autocomplete="tel" required>
+          </div>
+          <div class="field">
+            <label for="department">Department <b>*</b></label>
+            <select id="department" name="department" required>
+              <option value="">Select department</option>
+              <option>Computer Science</option>
+              <option>Information Technology</option>
+              <option>Electronics &amp; Communication</option>
+              <option>Mechanical Engineering</option>
+              <option>Civil Engineering</option>
+              <option>Business Administration</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="semester">Semester <b>*</b></label>
+            <select id="semester" name="semester" required>
+              <option value="">Select semester</option>
+              <option>1st Semester</option>
+              <option>2nd Semester</option>
+              <option>3rd Semester</option>
+              <option>4th Semester</option>
+              <option>5th Semester</option>
+              <option>6th Semester</option>
+              <option>7th Semester</option>
+              <option>8th Semester</option>
+            </select>
+          </div>
+        </div>
+
+        <fieldset class="field gender-field">
+          <legend>Gender <b>*</b></legend>
+          <div class="gender-options">
+            <label><input type="radio" name="gender" value="Male" required><span>Male</span></label>
+            <label><input type="radio" name="gender" value="Female"><span>Female</span></label>
+            <label><input type="radio" name="gender" value="Other"><span>Other</span></label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="address">Residential address <b>*</b></label>
+          <textarea id="address" name="address" rows="3" placeholder="Street, city, state and postal code" required></textarea>
+        </div>
+
+        <p id="formError" class="error-message" role="alert"></p>
+
+        <div class="form-actions">
+          <button class="button button-secondary" type="reset">Clear form</button>
+          <button class="button button-primary" type="submit">Submit application <span>→</span></button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script src="assets/script.js"></script>
+</body>
+</html>

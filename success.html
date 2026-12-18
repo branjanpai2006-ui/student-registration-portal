@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Application Submitted</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <main class="result-card">
+    <header class="result-header">
+      <div>
+        <span class="step-label">Application confirmed</span>
+        <h1 id="welcomeTitle">Thank you</h1>
+      </div>
+      <button class="button button-secondary" type="button" onclick="window.print()">Print details</button>
+    </header>
+    <div id="summary" class="summary-grid"></div>
+    <div class="form-actions">
+      <a class="button button-secondary" href="index.html">Submit another</a>
+      <a class="button button-primary" href="student.html">View all students</a>
+    </div>
+  </main>
+
+  <script>
+    const record = JSON.parse(localStorage.getItem("latestStudentApplication") || "null");
+    const summary = document.getElementById("summary");
+
+    if (!record) {
+      window.location.href = "index.html";
+    } else {
+      document.getElementById("welcomeTitle").textContent = `Thank you, ${record.fullName}`;
+      summary.innerHTML = `
+        <div><strong>Student ID</strong>${escapeHtml(record.studentId)}</div>
+        <div><strong>Email</strong>${escapeHtml(record.email)}</div>
+        <div><strong>Phone</strong>${escapeHtml(record.phone)}</div>
+        <div><strong>Department</strong>${escapeHtml(record.department)}</div>
+        <div><strong>Semester</strong>${escapeHtml(record.semester)}</div>
+        <div><strong>Gender</strong>${escapeHtml(record.gender)}</div>
+        <div class="full"><strong>Address</strong>${escapeHtml(record.address)}</div>
+        <div class="full"><strong>Submitted</strong>${escapeHtml(record.submittedAt)}</div>`;
+    }
+
+    function escapeHtml(value) {
+      const element = document.createElement("div");
+      element.textContent = value ?? "";
+      return element.innerHTML;
+    }
+  </script>
+</body>
+</html>

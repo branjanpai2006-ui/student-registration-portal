@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registered Students</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <main class="directory-card">
+    <header class="directory-header">
+      <div>
+        <span class="step-label">Student directory</span>
+        <h1 id="studentCount">Registered students (0)</h1>
+      </div>
+      <a class="button button-primary" href="index.html">+ New application</a>
+    </header>
+    <div id="studentContent"></div>
+  </main>
+
+  <script>
+    const students = JSON.parse(localStorage.getItem("studentApplications") || "[]");
+    document.getElementById("studentCount").textContent =
+      `Registered students (${students.length})`;
+
+    const content = document.getElementById("studentContent");
+    if (!students.length) {
+      content.innerHTML = `
+        <div class="empty-state">
+          <p>No applications have been submitted yet.</p>
+          <a class="button button-secondary" href="index.html">Go to application form</a>
+        </div>`;
+    } else {
+      content.innerHTML = `
+        <div class="table-wrap">
+          <table>
+            <thead><tr>
+              <th>#</th><th>Student ID</th><th>Full name</th><th>Department</th>
+              <th>Semester</th><th>Email</th><th>Phone</th><th>Gender</th>
+            </tr></thead>
+            <tbody>${students.map((student, index) => `
+              <tr>
+                <td>${index + 1}</td>
+                <td><strong>${escapeHtml(student.studentId)}</strong></td>
+                <td>${escapeHtml(student.fullName)}</td>
+                <td>${escapeHtml(student.department)}</td>
+                <td>${escapeHtml(student.semester)}</td>
+                <td>${escapeHtml(student.email)}</td>
+                <td>${escapeHtml(student.phone)}</td>
+                <td>${escapeHtml(student.gender)}</td>
+              </tr>`).join("")}</tbody>
+          </table>
+        </div>`;
+    }
+
+    function escapeHtml(value) {
+      const element = document.createElement("div");
+      element.textContent = value ?? "";
+      return element.innerHTML;
+    }
+  </script>
+</body>
+</html>
